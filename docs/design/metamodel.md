@@ -58,6 +58,8 @@ ClassroomModel (root)
 | **NotificationChannel** | `name : EString` | — | The twin's notification mechanism (e.g. `FacilityDesk`). |
 | **Simulation** | `name : EString`, `day : DayOfWeek`, `durationMinutes : EInt`, `intervalMinutes : EInt = 5`, `inputFile : EString [0..1]` | `classroom : Classroom [1]` (non-containment), `start : TimeOfDay [1]` ◆ | Relationship 9. `inputFile` = JSON with initial state + sensor-event timeline (Spec §9: "initial state will be given as an input file"). Default interval 5 (Assumption 2). |
 
+**Required attributes.** String identifiers and names are `[1]` (`lowerBound=1`): `Classroom.id/name`, `Equipment.id`, `Sensor.id`, `Course.code/name`, `AutomationRule.name`, `NotifyAction.message`, `NotificationChannel.name`, `Simulation.name`. A missing id is then a multiplicity error (supports DC-01, DC-03, DC-04). `EInt`/`EDouble`/enum attributes stay `[0..1]`: EMF treats a value equal to its default (`floor = 0`, `day = MONDAY`) as *unset*, so `[1]` would reject valid models.
+
 **Runtime data is not in the metamodel.** Current occupancy, temperature and illuminance, current equipment state and HVAC mode, and the event log all live in the twin (the Java simulator: `ClassroomState`). The TA guide recommends this split explicitly. In the traceability table, map Spec 3.6 / 3.7 / DC-11 to the simulator.
 
 ## Constraints — where each DC is enforced
