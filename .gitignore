@@ -1,0 +1,10 @@
+# Eclipse
+workspace/.metadata/
+runtime-*/.metadata/
+**/bin/
+*.class
+# Maven / build
+**/target/
+out/
+# OS
+.DS_Store
