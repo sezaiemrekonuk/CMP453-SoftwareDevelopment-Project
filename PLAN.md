@@ -11,8 +11,8 @@ YOU means; a project member. Either Sezai, Berkay, or Cakir.
 - [x] **[YOU]** Start Eclipse with workspace `<this folder>/eclipse-workspace`. File → New → Ecore Modeling Project: name `cmp453.smartclassroom`, package `smartclassroom`, nsPrefix `smartclassroom`, nsURI `http://www.hacettepe.edu.tr/cmp453/smartclassroom`. Close the diagram.
 
 ## Milestone 2 — Metamodel + OCL (3–7 Dec) → Submission 1 core
-- [ ] **[YOU + AGENT]** Review `docs/design/metamodel.md` together. Agree or change it, and log changes in `decision-log.md`.
-- [ ] **[AGENT]** Write `eclipse-workspace/cmp453.smartclassroom/model/smartclassroom.ecore` (classes, enums, refs, multiplicities, eOpposites, defaults).
+- [x] **[YOU + AGENT]** Review `docs/design/metamodel.md` together. Agree or change it, and log changes in `decision-log.md`.
+- [x] **[AGENT]** Write `eclipse-workspace/cmp453.smartclassroom/model/smartclassroom.ecore` (classes, enums, refs, multiplicities, eOpposites, defaults).
 - [ ] **[YOU]** Refresh → right-click `.ecore` → Validate → paste errors to the agent until clean. Open the diagram → add all elements → Arrange All → make it readable.
 - [ ] **[AGENT]** Add OCL invariants DC01…DC15 (+ extra well-formedness rules) as OCLinEcore annotations.
 - [ ] **[YOU]** Open With → OCLinEcore Editor (answer Yes to OCL project) → no red markers; Problems view clean.

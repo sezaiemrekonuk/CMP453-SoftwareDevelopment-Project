@@ -1,6 +1,6 @@
 # Metamodel design (recommended starting point)
 
-Status: **proposal — review before building the .ecore.** Change anything you disagree with, and log it in `decision-log.md`. The Submission 1 "Relationship Specification" has to justify these choices, so each one below has a one-line reason.
+Status: **approved 2026-12-02** (with `iD` rule + `SingleDay`, see decision-log). Change anything you disagree with, and log it in `decision-log.md`. The Submission 1 "Relationship Specification" has to justify these choices, so each one below has a one-line reason.
 
 Package: `smartclassroom` · nsPrefix `smartclassroom` · nsURI `http://www.hacettepe.edu.tr/cmp453/smartclassroom` (never change after creation)
 
@@ -36,7 +36,7 @@ ClassroomModel (root)
 | Class | Attributes | References | Notes / reason |
 |---|---|---|---|
 | **ClassroomModel** (root) | `name : EString` | `classrooms : Classroom [0..*]` ◆, `courses : Course [0..*]` ◆, `notificationChannels : NotificationChannel [0..*]` ◆, `simulations : Simulation [0..*]` ◆ | Single root, as Spec §11 suggests. ◆ = containment. |
-| **Classroom** | `id : EString` (iD), `name : EString`, `capacity : EInt`, `floor : EInt` | `equipment` ◆ [0..*], `sensors` ◆ [0..*], `schedule : ScheduleEntry` ◆ [0..*], `rules : AutomationRule` ◆ [0..*] | Rules live **inside** the classroom because OR-03 evaluates "the rules associated with the classroom" and DC-13 needs the classroom's equipment. |
+| **Classroom** | `id : EString` (iD — only attribute with `iD=true`; Equipment/Sensor ids are unique per classroom only, so never `iD`), `name : EString`, `capacity : EInt`, `floor : EInt` | `equipment` ◆ [0..*], `sensors` ◆ [0..*], `schedule : ScheduleEntry` ◆ [0..*], `rules : AutomationRule` ◆ [0..*] | Rules live **inside** the classroom because OR-03 evaluates "the rules associated with the classroom" and DC-13 needs the classroom's equipment. |
 | **Equipment** *(abstract)* | `id : EString`, `state : OperationalState = INACTIVE` | `classroom : Classroom [1]` (container, eOpposite of `equipment`) | `state` is the **initial** state at simulation start (design-time default); the scenario input file may override it. Abstract + 3 subclasses ⇒ DC-07 by structure. |
 | **Projector** | — | — | |
 | **Light** | — | — | "switched on or off" = state ACTIVE/INACTIVE. |
@@ -89,6 +89,7 @@ Extra well-formedness rules (not DCs; list them separately in the constraint spe
 - `Sensor`: `invariant PositiveMeasurementInterval: measurementInterval > 0;`
 - `Classroom`: `invariant UniqueRuleName: rules->isUnique(name);`
 - `TemporalCondition`: `invariant PositiveDuration: durationMinutes > 0;`
+- `Simulation`: `invariant SingleDay: start.hour * 60 + start.minute + durationMinutes <= 1440;` (one `day` per simulation)
 - `ClassroomModel`: `invariant UniqueSimulationName: simulations->isUnique(name);`, `invariant UniqueChannelName: notificationChannels->isUnique(name);`
 
 ## How OCL lives in the .ecore file (for the agent writing XMI by hand)
