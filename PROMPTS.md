@@ -7,13 +7,13 @@ Start Claude Code in this folder (`cd ".../CMP453" && claude`). It reads `CLAUDE
 
 ---
 **P1 — Setup (M1)**
-> Set up the repo: git init, a .gitignore for Eclipse/Maven/macOS (workspace/.metadata, bin, target, out, .DS_Store), first commit. Check java -version, mvn -v and git, and tell me what to install if anything is missing. Then give me the Eclipse install checklist from docs/requirements/course-notes.md as a short numbered list, plus the exact Ecore Modeling Project settings from CLAUDE.md.
+> Set up the repo: git init, a .gitignore for Eclipse/Maven/macOS (eclipse-workspace/.metadata, bin, target, out, .DS_Store), first commit. Check java -version, mvn -v and git, and tell me what to install if anything is missing. Then give me the Eclipse install checklist from docs/requirements/course-notes.md as a short numbered list, plus the exact Ecore Modeling Project settings from CLAUDE.md.
 
 **P2 — Design review (M2)**
 > Walk me through docs/design/metamodel.md in 10 bullet points, as if I'll have to defend it in the demo. Challenge it: does it cover every concept, relationship, DC, OR and R in the domain spec? List gaps or risky choices, propose fixes, and update metamodel.md + decision-log.md with what we agree.
 
 **P3 — Write the .ecore (M2)**
-> The Ecore Modeling Project cmp453.smartclassroom exists in workspace/. Write model/smartclassroom.ecore exactly per docs/design/metamodel.md: classes, abstract classes, enums, attributes with types/defaults, containment and references with multiplicities, eOpposites for the container references. No OCL yet. Then give me the Eclipse steps to refresh, validate, and add all elements to the diagram.
+> The Ecore Modeling Project cmp453.smartclassroom exists in eclipse-workspace/. Write model/smartclassroom.ecore exactly per docs/design/metamodel.md: classes, abstract classes, enums, attributes with types/defaults, containment and references with multiplicities, eOpposites for the container references. No OCL yet. Then give me the Eclipse steps to refresh, validate, and add all elements to the diagram.
 
 **P4 — OCL constraints (M2)**
 > Add the OCL invariants from docs/design/metamodel.md to smartclassroom.ecore as OCLinEcore annotations (package delegate annotation + per-class constraints/Pivot annotations), named DCxx_ShortName, plus the extra well-formedness rules. Show me the OCLinEcore text view of every constrained class so I can compare it in the OCLinEcore editor. Tell me what to check in Eclipse.
@@ -28,7 +28,7 @@ Start Claude Code in this folder (`cd ".../CMP453" && claude`). It reads `CLAUDE
 > Build docs/submission1/Submission1.pdf: cover page (course, group no, members, date), diagram image, the 5 sections, validation screenshots. Then give me the archive-export + import-test checklist, and a final pre-submit checklist against project-requirements.md Submission 1 deliverables 1–6.
 
 **P8 — Simulator, tests first (M5)**
-> Create the Maven module workspace/cmp453.smartclassroom.sim (Java 21, JUnit 5, Jackson, EMF ecore/xmi/common from Maven Central). First write the ENG-101 golden-trace test from docs/design/simulation-semantics.md and scenarios/eng101-scenario.json, and run it so it fails. Then implement ModelLoader (dynamic EMF from .ecore + .xmi), ScenarioLoader, Engine, EventLog until it passes. Then add the extra tests listed in the doc. Show me the console output of the ENG-101 run.
+> Create the Maven module eclipse-workspace/cmp453.smartclassroom.sim (Java 21, JUnit 5, Jackson, EMF ecore/xmi/common from Maven Central). First write the ENG-101 golden-trace test from docs/design/simulation-semantics.md and scenarios/eng101-scenario.json, and run it so it fails. Then implement ModelLoader (dynamic EMF from .ecore + .xmi), ScenarioLoader, Engine, EventLog until it passes. Then add the extra tests listed in the doc. Show me the console output of the ENG-101 run.
 
 **P9 — Xtext grammar (M6)**
 > I created the Xtext project from the genmodel (cmp453.smartclassroom.dsl, language cmp453.smartclassroom.dsl.ClassroomDsl, extension sct). Write the grammar per docs/design/dsl-syntax.md, mapped to the existing smartclassroom package, plus the qualified-name provider and scope provider. Write scenarios/eng101.sct and scenarios/lab204.sct. Tell me exactly when to run Generate Xtext Artifacts and relaunch.

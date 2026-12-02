@@ -1,5 +1,5 @@
 # Eclipse
-workspace/.metadata/
+eclipse-workspace/.metadata/
 runtime-*/.metadata/
 **/bin/
 *.class

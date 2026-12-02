@@ -5,14 +5,14 @@
 YOU means; a project member. Either Sezai, Berkay, or Cakir.
 
 ## Milestone 1 — Tooling (2–3 Dec)
-- [ ] **[YOU]** Install **Eclipse IDE for Java and DSL Developers 2026-09** + Sirius + Ecore Tools + *OCL Examples and Editors SDK* (exact steps in `docs/requirements/course-notes.md` → Installation). Verify File → New → Other shows Ecore Modeling Project, Sirius, Xtext.
-- [ ] **[YOU]** `brew install openjdk@21 maven git` (for the headless simulator), and install Claude Code if you haven't.
-- [ ] **[AGENT]** `git init`, `.gitignore`, first commit. Check `java -version`, `mvn -v`.
-- [ ] **[YOU]** Start Eclipse with workspace `<this folder>/workspace`. File → New → Ecore Modeling Project: name `cmp453.smartclassroom`, package `smartclassroom`, nsPrefix `smartclassroom`, nsURI `http://www.hacettepe.edu.tr/cmp453/smartclassroom`. Close the diagram.
+- [x] **[YOU]** Install **Eclipse IDE for Java and DSL Developers 2026-09** + Sirius + Ecore Tools + *OCL Examples and Editors SDK* (exact steps in `docs/requirements/course-notes.md` → Installation). Verify File → New → Other shows Ecore Modeling Project, Sirius, Xtext.
+- [x] **[YOU]** `brew install openjdk@21 maven git` (for the headless simulator), and install Claude Code if you haven't.
+- [x] **[AGENT]** `git init`, `.gitignore`, first commit. Check `java -version`, `mvn -v`.
+- [x] **[YOU]** Start Eclipse with workspace `<this folder>/eclipse-workspace`. File → New → Ecore Modeling Project: name `cmp453.smartclassroom`, package `smartclassroom`, nsPrefix `smartclassroom`, nsURI `http://www.hacettepe.edu.tr/cmp453/smartclassroom`. Close the diagram.
 
 ## Milestone 2 — Metamodel + OCL (3–7 Dec) → Submission 1 core
 - [ ] **[YOU + AGENT]** Review `docs/design/metamodel.md` together. Agree or change it, and log changes in `decision-log.md`.
-- [ ] **[AGENT]** Write `workspace/cmp453.smartclassroom/model/smartclassroom.ecore` (classes, enums, refs, multiplicities, eOpposites, defaults).
+- [ ] **[AGENT]** Write `eclipse-workspace/cmp453.smartclassroom/model/smartclassroom.ecore` (classes, enums, refs, multiplicities, eOpposites, defaults).
 - [ ] **[YOU]** Refresh → right-click `.ecore` → Validate → paste errors to the agent until clean. Open the diagram → add all elements → Arrange All → make it readable.
 - [ ] **[AGENT]** Add OCL invariants DC01…DC15 (+ extra well-formedness rules) as OCLinEcore annotations.
 - [ ] **[YOU]** Open With → OCLinEcore Editor (answer Yes to OCL project) → no red markers; Problems view clean.
@@ -36,7 +36,7 @@ In `docs/submission1/`:
 - [ ] **[YOU] Submit by Sun 13 Dec 23:59** (Submit System). Aim for 12 Dec.
 
 ## Milestone 5 — Simulator, headless (can start 8 Dec, parallel to M4)
-- [ ] **[AGENT]** Create the Maven module `workspace/cmp453.smartclassroom.sim` (Java 21, JUnit 5, Jackson, EMF ecore/xmi/common).
+- [ ] **[AGENT]** Create the Maven module `eclipse-workspace/cmp453.smartclassroom.sim` (Java 21, JUnit 5, Jackson, EMF ecore/xmi/common).
 - [ ] **[AGENT]** Write the ENG-101 golden-trace JUnit test from `simulation-semantics.md` first. It should fail.
 - [ ] **[AGENT]** ModelLoader (dynamic EMF) → runtime records; ScenarioLoader (JSON); Engine (tick loop, edge-triggered rules, temporal conditions, DC-11); EventLog (console + `out/event-log.json`). Make the test pass.
 - [ ] **[AGENT]** Extra tests: re-trigger, DC-11 rejection, temporal reset, AND, mixed sensor intervals; static pre-run validation of all static DCs.

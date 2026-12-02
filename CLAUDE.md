@@ -26,7 +26,7 @@ CMP453/                              ← git repo root, Claude Code project root
 ├── scenarios/                       ← canonical .sct DSL files + .json inputs (also an Eclipse project in the runtime workspace)
 │   ├── eng101.sct  eng101-scenario.json  lab204.sct  lab204-scenario.json
 │   └── invalid/  (one .sct per violated DC)
-└── workspace/                       ← Eclipse workspace (.metadata ignored)
+└── eclipse-workspace/               ← Eclipse workspace (.metadata ignored)
     ├── cmp453.smartclassroom/       Ecore Modeling Project: model/smartclassroom.ecore (+ .aird, .genmodel), examples/*.xmi
     ├── cmp453.smartclassroom.edit/ .editor/          (generated in S2)
     ├── cmp453.smartclassroom.dsl/ .dsl.ide/ .dsl.ui/  (Xtext, S2)
@@ -54,14 +54,14 @@ Fixed names, never change them: project `cmp453.smartclassroom`; EPackage `smart
 ## Commands (once the simulator module exists)
 ```bash
 # tests
-mvn -q -f workspace/cmp453.smartclassroom.sim/pom.xml test
+mvn -q -f eclipse-workspace/cmp453.smartclassroom.sim/pom.xml test
 # run ENG-101 headless (model = S1 example XMI until the Xtext generator exists)
-mvn -q -f workspace/cmp453.smartclassroom.sim/pom.xml exec:java -Dexec.args="--ecore workspace/cmp453.smartclassroom/model/smartclassroom.ecore --model workspace/cmp453.smartclassroom/examples/eng101-valid.xmi --simulation ENG101_Monday --scenario scenarios/eng101-scenario.json --out out/"
+mvn -q -f eclipse-workspace/cmp453.smartclassroom.sim/pom.xml exec:java -Dexec.args="--ecore eclipse-workspace/cmp453.smartclassroom/model/smartclassroom.ecore --model eclipse-workspace/cmp453.smartclassroom/examples/eng101-valid.xmi --simulation ENG101_Monday --scenario scenarios/eng101-scenario.json --out out/"
 ```
 Prerequisites on Sezai's Mac: Eclipse IDE for Java and DSL Developers **2026-09** + plug-ins (course-notes.md); for headless runs `brew install openjdk@21 maven` and `git`. Check with `java -version && mvn -v` before relying on them.
 
 ## Working style
 - Do one PLAN.md task at a time. At the end, tick its checkbox, note anything Sezai must do in Eclipse, and propose the next task.
-- Commit after each finished task: `git add -A && git commit -m "S1: <what>"` (or `S2:`). Never commit `workspace/.metadata`, `bin/`, `target/`, `out/`.
+- Commit after each finished task: `git add -A && git commit -m "S1: <what>"` (or `S2:`). Never commit `eclipse-workspace/.metadata`, `bin/`, `target/`, `out/`.
 - If a requirement is ambiguous, pick the reading most consistent with the spec, write it in `decision-log.md`, and tell Sezai in one line. Do not stall.
 - Submission documents are graded: concise, precise, tables over prose, every claim traceable to a spec ID (DC-xx, OR-xx, R-xx, §x.y).
