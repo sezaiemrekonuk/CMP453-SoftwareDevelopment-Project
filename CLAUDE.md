@@ -62,6 +62,22 @@ Prerequisites on Sezai's Mac: Eclipse IDE for Java and DSL Developers **2026-09*
 
 ## Working style
 - Do one PLAN.md task at a time. At the end, tick its checkbox, note anything Sezai must do in Eclipse, and propose the next task.
-- Commit after each finished task: `git add -A && git commit -m "S1: <what>"` (or `S2:`). Never commit `eclipse-workspace/.metadata`, `bin/`, `target/`, `out/`.
 - If a requirement is ambiguous, pick the reading most consistent with the spec, write it in `decision-log.md`, and tell Sezai in one line. Do not stall.
 - Submission documents are graded: concise, precise, tables over prose, every claim traceable to a spec ID (DC-xx, OR-xx, R-xx, §x.y).
+
+## Requirements alignment check (mandatory, before writing anything)
+Before you create or change any deliverable (`.ecore`, OCL, `.xmi`, grammar, validator, simulator, submission docs):
+1. Re-read the relevant parts of the **original** sources: `1._Smart_Classroom_Twin-Project_Requirements.pdf` and the Domain Spec (`docs/requirements/domain-analysis-spec.md`; the Domain Spec PDF wins if available). Do not rely on our design docs alone.
+2. List which spec IDs the change serves (§x.y, DC-xx, OR-xx, R-xx, PDF deliverable/grading item).
+3. Check what is already done for drift: does the existing work still match the spec? Fix the gaps first and log them in `decision-log.md`.
+4. Say in one line what you checked and what you found before writing.
+
+## Commit discipline (mandatory)
+Work is committed systematically. Never end a turn with finished but uncommitted work.
+- One commit per logical unit (one PLAN.md task, one fix, or one doc update), made as soon as that unit is done and verified (validator or tests pass). Don't batch unrelated changes; don't let several tasks pile up.
+- Message: `S1: <what>` / `S2: <what>` (or `docs:` / `chore:` for repo housekeeping), imperative and specific, e.g. `S1: add DC01–DC15 OCL invariants`.
+- Before committing: run `git status`, check that only intended files are staged, and that the `.ecore` still loads and validates and the tests still pass.
+- Never commit `eclipse-workspace/.metadata`, `bin/`, `target/`, `out/`, or secrets.
+- Commit code and its docs together (`.ecore` change + `metamodel.md`/`decision-log.md`/traceability in the same commit), so every commit is consistent.
+- Push only when Sezai asks.
+- **Commit before you report.** A task counts as done only after it is verified, ticked in PLAN.md, and committed.
